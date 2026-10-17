@@ -1,0 +1,17 @@
+{
+	"sway/workspaces": {
+		// sway form: workspace name -> outputs, [] = all monitors
+		"persistent-workspaces": {
+			"1": [], "2": [], "3": [], "4": [], "5": []
+		},
+		"format": "{icon}",
+		"format-icons": {
+			// hyprland calls the current one "active", sway "focused"
+			"focused": "",
+			"default": ""
+		},
+		"on-scroll-up": "swaymsg workspace next_on_output",
+		"on-scroll-down": "swaymsg workspace prev_on_output",
+		"cursor": true
+	}
+}

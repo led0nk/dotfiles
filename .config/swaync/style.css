@@ -1,16 +1,16 @@
-@define-color cc-bg rgba(46, 46, 46, 0.95);
-@define-color noti-border-color rgba(255, 255, 255, 0.15);
-@define-color noti-bg rgba(48, 48, 48, 0.8);
-@define-color noti-bg-opaque rgb(48, 48, 48);
-@define-color noti-bg-darker rgb(38, 38, 38);
-@define-color noti-bg-hover rgb(56, 56, 56);
-@define-color noti-bg-hover-opaque rgb(56, 56, 56);
-@define-color noti-bg-focus rgba(68, 68, 68, 0.6);
-@define-color noti-close-bg rgba(255, 255, 255, 0.1);
-@define-color noti-close-bg-hover rgba(255, 255, 255, 0.15);
-@define-color text-color rgb(255, 255, 255);
-@define-color text-color-disabled rgb(150, 150, 150);
-@define-color bg-selected #f9826c;
+@define-color cc-bg rgba(30, 30, 46, 0.95);
+@define-color noti-border-color rgba(147, 153, 178, 0.16);
+@define-color noti-bg rgba(24, 24, 37, 0.9);
+@define-color noti-bg-opaque rgb(24, 24, 37);
+@define-color noti-bg-darker rgb(17, 17, 27);
+@define-color noti-bg-hover rgb(31, 31, 45);
+@define-color noti-bg-hover-opaque rgb(31, 31, 45);
+@define-color noti-bg-focus rgba(49, 50, 68, 0.6);
+@define-color noti-close-bg rgba(205, 214, 244, 0.12);
+@define-color noti-close-bg-hover rgba(205, 214, 244, 0.25);
+@define-color text-color rgb(205, 214, 244);
+@define-color text-color-disabled rgb(108, 112, 134);
+@define-color bg-selected #89b4fa;
 .notification-row {
   outline: none;
 }
@@ -149,7 +149,7 @@
 .notification-row .notification-background .notification .notification-default-action .notification-content .body-image {
   /* The "extra" optional bottom notification image */
   margin-top: 4px;
-  background-color: white;
+  background-color: @noti-bg-focus;
   border-radius: 12px;
   -gtk-icon-effect: none;
 }

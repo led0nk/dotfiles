@@ -53,10 +53,12 @@ output * bg $HOME/Pictures/Wallpaper/background.png fill #1a1a1a
     bindsym $mod+l focus right
     bindsym $mod+Control+l exec $lock
 
-# SoundMixer
-    bindcode 122 exec amixer -q set Master 5%- | notify-send -a "volume" "decrease volume" -h int:value:$(pamixer --get-volume)
-    bindcode 123 exec amixer -q set Master 5%+ | notify-send -a "volume" "increase volume" -h int:value:$(pamixer --get-volume)
-    bindcode 121 exec amixer -q set Master toggle | notify-send -a "volume" "mute" -h int:value:$(pamixer --get-volume)
+# SoundMixer - mechabar's volume script so keybinds and bar scroll share one
+# code path: the x-canonical-private-synchronous hint keeps ONE updating
+# notification instead of spawning a new one per keypress.
+    bindcode 122 exec ~/.config/waybar/scripts/volume output down
+    bindcode 123 exec ~/.config/waybar/scripts/volume output up
+    bindcode 121 exec ~/.config/waybar/scripts/volume output mute
 
 
 # You can get the names of your inputs by running: swaymsg -t get_inputs
@@ -313,9 +315,11 @@ exec swayidle -w \
 # sway reads { as a config block.
 exec kanshi
 
+# blueman-applet and nm-applet are commented out: the mechabar waybar
+# modules handle network and bluetooth (network.jsonc / bluetooth.jsonc
+# menus). Re-add these two lines to the exec block below if the bar is
+# rolled back to main.
 exec /usr/libexec/sway-systemd/wait-sni-ready && ( \
-    blueman-applet & \
-    nm-applet & \
     nextcloud & \
     flatpak run com.bitwarden.desktop & )
 

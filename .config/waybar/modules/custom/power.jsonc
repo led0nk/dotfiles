@@ -1,0 +1,7 @@
+{
+	"custom/power": {
+		"format": "󰤄",
+		"on-click": "~/.config/waybar/scripts/float-menu -e ~/.config/waybar/scripts/power",
+		"tooltip-format": "Power Menu"
+	}
+}

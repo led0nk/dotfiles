@@ -1,0 +1,11 @@
+{
+	// second battery module instance: only the power draw, replacing the
+	// parked temperature pill (temperature.jsonc is still around)
+	"battery#power": {
+		"interval": 10,
+		"format": " {power:0.2f} W",
+		"min-length": 8,
+		"max-length": 8,
+		"tooltip-format": "Battery Power Draw"
+	}
+}

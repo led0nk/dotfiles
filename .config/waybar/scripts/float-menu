@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Launch a ghostty menu window (fzf-based) and float it centred. ghostty 1.3
+# has no --class, so the fresh window is found by its pid instead.
+set -u
+
+ghostty "$@" &
+pid=$!
+
+for _ in $(seq 1 40); do
+	window=$(swaymsg -t get_tree -r | jq -c --argjson pid "$pid" \
+		'[.. | objects? | select(.pid? == $pid)] | first // empty' 2>/dev/null)
+	[ -n "$window" ] && break
+	sleep 0.1
+done
+
+swaymsg "[pid=$pid] floating enable, move position center"
