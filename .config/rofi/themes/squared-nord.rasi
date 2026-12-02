@@ -27,6 +27,8 @@ window {
     width:      480;
 
     background-color:   @bg0;
+    border:             1px;
+    border-color:       @accent-color;
 }
 
 inputbar {

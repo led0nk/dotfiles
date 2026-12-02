@@ -71,6 +71,7 @@ vim.keymap.set("n", "H", "^")
 
 -- Select all
 vim.keymap.set("n", "<C-a>", "gg<S-v>G")
+vim.keymap.set("n", "<leader>a", "gg<S-v>G")
 
 --Window Navigation is vim-tmux-navigator (C-h/j/k/l across nvim splits and
 --tmux panes; the plugin defines the mappings)

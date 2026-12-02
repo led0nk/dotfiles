@@ -10,7 +10,7 @@ return {
 			require("nvim-treesitter").install({
 				"bash", "css", "dockerfile", "git_rebase", "gitcommit",
 				"gitignore", "go", "gomod", "gosum", "html", "javascript",
-				"json", "lua", "make", "markdown", "markdown_inline",
+				"json", "lua", "make", "markdown", "markdown_inline", "proto",
 				"diff", "regex", "query", "vimdoc",
 				"svelte", "templ", "toml", "tsx", "typescript", "yaml",
 			})

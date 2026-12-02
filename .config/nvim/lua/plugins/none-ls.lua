@@ -17,9 +17,16 @@ return {
 				null_ls.builtins.formatting.goimports,
 				--null_ls.builtins.formatting.gofmt,
 				null_ls.builtins.formatting.gofumpt,
+				null_ls.builtins.diagnostics.protolint,
+				null_ls.builtins.formatting.buf,
 				--	null_ls.builtins.formatting.golines,
 				--null_ls.builtins.formatting.shfmt,
-				null_ls.builtins.diagnostics.golangci_lint,
+				null_ls.builtins.diagnostics.golangci_lint.with({
+					-- go tooling errors on "pattern ./..." outside a module; skip those buffers
+					condition = function(utils)
+						return utils.root_has_file({ "go.mod" })
+					end,
+				}),
 				--null_ls.builtins.diagnostics.htmlhint,
 				null_ls.builtins.diagnostics.checkmake,
 				null_ls.builtins.diagnostics.yamllint,

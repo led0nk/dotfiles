@@ -109,4 +109,4 @@ configuration {
       filter-regex: "(.*/\\.git/.*|.*/node_modules/.*|.*/\\.cache/.*|.*/\\.venv/.*)";
   }
 }
-@theme "rounded-blue-dark"
+@theme "squared-nord"

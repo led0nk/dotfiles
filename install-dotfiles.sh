@@ -1,7 +1,7 @@
 #!/usr/bin/bash
 
 # set path variables
-export REPO_PATH=/var/home/$USER/git/repo
+export REPO_PATH=/var/home/$USER/git
 export DOT_PATH=$REPO_PATH/dotfiles
 export GITHUB=https://github.com/led0nk
 

@@ -1,0 +1,8 @@
+{
+	"custom/profiles": {
+		"interval": 5,
+		"return-type": "json",
+		"exec": "~/.config/waybar/scripts/profiles",
+		"on-click": "~/.config/waybar/scripts/profiles cycle"
+	}
+}

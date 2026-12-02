@@ -19,6 +19,8 @@ return {
     lazy = false,
     opts = {
       automatic_installation = true,
+      -- buf_ls is not wanted: buf binary is only used for formatting, protols is the LSP
+      automatic_enable = { exclude = { "buf_ls" } },
       ensure_installed = {
         "lua_ls",
         "gopls",
@@ -35,6 +37,7 @@ return {
         "ts_ls",
         "svelte",
         "eslint",
+        "protols",
       },
     },
   },
@@ -121,6 +124,14 @@ return {
         capabilities = capabilities,
       })
 
+      vim.lsp.config("protols", {
+        capabilities = capabilities,
+      })
+      -- buf_ls gets installed alongside the buf binary but protols is the LSP here
+      vim.lsp.config("buf_ls", {
+        autostart = false,
+      })
+
       vim.lsp.enable({
         "lua_ls",
         "gopls",
@@ -137,6 +148,7 @@ return {
         "ts_ls",
         "svelte",
         "eslint",
+        "protols",
       })
 
       vim.diagnostic.config({

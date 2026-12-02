@@ -3,10 +3,10 @@ set $left h
 set $down j
 set $up k
 set $right l
-set $term ghostty --working-directory=$HOME/git/repo
+set $term ghostty --working-directory=$HOME/git
 set $menu rofi -show drun 
 #set $menu ulauncher
-set $switcher rofi -show window -theme ~/.config/rofi/themes/rounded-blue-dark.rasi -show-icons -window-command "swaymsg [con_id={window}] focus"
+set $switcher rofi -show window -theme ~/.config/rofi/themes/squared-nord.rasi -show-icons -window-command "swaymsg [con_id={window}] focus"
 
 ##set $menu wofi --show drun --allow-images
 set $fileManager xdg-open .
@@ -230,9 +230,9 @@ bindsym XF86AudioNext exec playerctl next
     bindsym $mod+v splitv
 
     # Switch the current container between different layout styles
-    bindsym $mod+s layout stacking
-    bindsym $mod+w layout tabbed
-    bindsym $mod+t layout toggle split
+    bindsym $mod+w layout stacking
+    bindsym $mod+t layout tabbed
+    bindsym $mod+minus layout toggle split
 
     # Make the current focus fullscreen
     bindsym $mod+f fullscreen
@@ -255,11 +255,12 @@ bindsym XF86AudioNext exec playerctl next
     # You can send windows there and get them back later.
 
     # Move the currently focused window to the scratchpad
-    bindsym $mod+Shift+minus move scratchpad
+    # Float + resize first, or tiled windows come back default-small.
+    bindsym $mod+Shift+s floating enable, resize set 85 ppt 85 ppt, move scratchpad
 
     # Show the next scratchpad window or hide the focused scratchpad window.
     # If there are multiple scratchpad windows, this command cycles through them.
-    bindsym $mod+minus scratchpad show
+    bindsym $mod+s scratchpad show
 
     bindgesture swipe:right workspace prev
     bindgesture swipe:left workspace next
@@ -306,9 +307,12 @@ exec swaync
 # Without this, GUI privilege prompts never appear.
 exec lxpolkit
 exec swayidle -w \
+	timeout 30 'brightnessctl -d tpacpi::kbd_backlight set 0' resume 'brightnessctl -d tpacpi::kbd_backlight set 1' \
 	timeout 900 '$lock' \
+	timeout 1800 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
 	before-sleep '$lock' \
 	after-resume '~/.config/sway/scripts/fix-resume.sh'
+exec_always brightnessctl -d tpacpi::kbd_backlight set 1
 #exec mako
 #exec sleep 1 && keepassxc
 # Tray icons are lost if an app registers before waybar. Parens, not braces:
@@ -319,9 +323,8 @@ exec kanshi
 # modules handle network and bluetooth (network.jsonc / bluetooth.jsonc
 # menus). Re-add these two lines to the exec block below if the bar is
 # rolled back to main.
-exec /usr/libexec/sway-systemd/wait-sni-ready && ( \
-    nextcloud & \
-    flatpak run com.bitwarden.desktop & )
+exec /usr/libexec/sway-systemd/wait-sni-ready && ( nextcloud & )
+exec swaymsg "workspace 8; exec flatpak run com.bitwarden.desktop"
 
 exec swaymsg "workspace 1; exec $term"
 exec swaymsg "workspace 5; exec flatpak run org.signal.Signal" 
@@ -338,7 +341,8 @@ for_window [app_id="org.keepassxc.KeePassXC"] move to workspace 8
 # Electron reports app_id on Wayland, class on XWayland.
 for_window [app_id="bitwarden"] move to workspace 8
 for_window [app_id="com.bitwarden.desktop"] move to workspace 8
-for_window [class="Bitwarden"] move to workspace 8
+for_window [class="bitwarden"] move to workspace 8
+for_window [class="bitwarden"] focus_on_window_activation focus
 for_window [app_id="org.kde.kalk"] floating enable
 # The Bridge keeps a small no-icon window (real app_id differs from the
 # flatpak id); the two variants cover app_id churn across versions.
@@ -361,9 +365,5 @@ for_window [app_id="blueman-manager"] floating enable
 # Layout (mode/position/transform) is kanshi's job now - see
 # ~/.config/kanshi/config. Sway config output lines would fight kanshi on
 # reload, and connector names (DP-x) shuffle between dock reconnects.
-
-# SwayFX extras (fx.conf is absent on plain sway - include ignores missing
-# files), then the image-wide includes.
-include ~/.config/sway/fx.*
 
 include /etc/sway/config.d/*

@@ -1,7 +1,7 @@
 #!/usr/bin/zsh
 
 #set some vars
-export WORKDIR=$HOME/git/repo/opentelemetry-collector-contrib
+export WORKDIR=$HOME/git/opentelemetry-collector-contrib
 
 GREEN='\033[0;32m'
 RED='\033[0;31m'

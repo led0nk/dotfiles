@@ -1,0 +1,24 @@
+#!/bin/sh
+# cycles performance -> balanced -> power-saver -> performance
+prop="net.hadess.PowerProfiles /net/hadess/PowerProfiles net.hadess.PowerProfiles"
+cur=$(busctl get-property $prop ActiveProfile 2>/dev/null | sed -E 's/s "?([a-z-]+)"?$/\1/')
+
+if [ "$1" = "cycle" ]; then
+	case "$cur" in
+		performance) next=balanced ;;
+		balanced) next=power-saver ;;
+		*) next=performance ;;
+	esac
+	busctl set-property net.hadess.PowerProfiles /net/hadess/PowerProfiles \
+		net.hadess.PowerProfiles ActiveProfile s "$next"
+	pkill -RTMIN+8 waybar
+	exit 0
+fi
+
+case "$cur" in
+	performance) glyph="" ;;
+	balanced) glyph="" ;;
+	*) glyph=""; cur="power-saver" ;;
+esac
+printf '{"text": "<span font=\x27Symbols Nerd Font\x27>%s</span>", "tooltip": "profile: %s"}\n' \
+	"$(/usr/bin/printf "$glyph")" "$cur"

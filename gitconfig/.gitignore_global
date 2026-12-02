@@ -26,3 +26,6 @@ __pycache__/
 tags
 
 **/.claude/settings.local.json
+.superpowers/
+**/docs/superpowers
+**/notes/

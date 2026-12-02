@@ -209,6 +209,13 @@ menu separator {
 	color: @fg;
 }
 
+#custom-profiles {
+	padding: 0 10px;
+}
+#custom-profiles:hover {
+	color: @fg_alt;
+}
+
 #custom-power {
 	font-size: 16px;
 	border-radius: 16px;

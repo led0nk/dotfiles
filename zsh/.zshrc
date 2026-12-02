@@ -94,6 +94,9 @@ fi
 brain() {
   cd ~/Nextcloud/Notes && ollama launch claude -- "$@"
 }
+hermes() {
+  cd ~/Nextcloud/Notes && command hermes "$@"
+}
 alias opus48='brain --model claude-opus-4-8'
 alias opus46='brain --model claude-opus-4-6'
 alias sonnet46='brain --model claude-sonnet-4-6'
@@ -126,6 +129,10 @@ for _c in kubectl flux talhelper talosctl flyctl; do
   (( $+commands[$_c] )) && source <($_c completion zsh)
 done
 unset _c
+# protoc ships no completion command; take the one from zsh-users/zsh-completions
+(( $+commands[protoc] )) && { fpath=($HOME/.zplug/repos/zsh-users/zsh-completions/src $fpath); autoload -Uz _protoc && compdef _protoc protoc }
+# buf lives in mason's bin, which is only added to PATH further down
+[ -x $HOME/.local/share/nvim/mason/bin/buf ] && source <($HOME/.local/share/nvim/mason/bin/buf completion zsh)
 
 command -v mise >/dev/null && eval "$(mise activate zsh)"
 
@@ -146,7 +153,7 @@ fi
 _fzf_proj_widget() {
   # declare up front: `local` inside the loop below re-declares an already-set
   # name each iteration, which makes zsh print "b=<value>" into the list
-  local base="$HOME/git/repo" name gitpath root b
+  local base="$HOME/git" name gitpath root b
   # no -type d: for a worktree the .git is a file, and those are repos too
   name=$(
     find "$base" -maxdepth 2 -name .git -prune -print \
@@ -279,13 +286,17 @@ if (( IS_MAC )); then
   export PATH="/opt/homebrew/bin:$PATH"
   export PATH=$PATH:$HOME/.config/emacs/bin
 else
-  export GOPATH=$HOME/.go
+  export GOPATH=$HOME/go
   export KUBECONFIG=$HOME/.kubeconfig/homelab.yaml
-  export TALOSCONFIG=$HOME/git/repo/hmlb/infra/clusterconfig/talosconfig
-  export GTK_THEME=Adwaita-dark
+  export TALOSCONFIG=$HOME/git/hmlb/infra/clusterconfig/talosconfig
 fi
 
+# The go toolchain itself is a source tree living in ~/.go (GOROOT); its bin
+# also holds the installed tools from the old GOPATH
 export PATH=$PATH:$GOPATH/bin
+export PATH=$PATH:$HOME/.go/bin
+# mason-managed tools (buf, clang-format, ...) usable from the shell
+export PATH=$PATH:$HOME/.local/share/nvim/mason/bin
 export PATH=$PATH:/usr/local/bin
 
 export LESS_TERMCAP_mb=$'\e[1;32m'
@@ -309,3 +320,6 @@ if [ -f ~/.fzf.zsh ]; then
 elif command -v fzf >/dev/null; then
   eval "$(fzf --zsh)"
 fi
+
+# Hermes Agent command
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
